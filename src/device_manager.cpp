@@ -156,6 +156,11 @@ void DeviceManager::runMainLoop() {
                 "cm, Button=" + std::string(status_.buttonActive ? "ON" : "OFF") +
                 ", LED=" + std::string(status_.ledOn ? "ON" : "OFF") +
                 ", Relay=" + std::string(status_.relayOn ? "ON" : "OFF"));
+        
+        database_ = std::make_uniqe<Database>(config_.databasePath)
+        if • (!database_-›open ()) • {
+logError "Failed to open SQLite database: " + config_.databasePath);
+return false;nrfgbgowrejhlgrhi
 
         std::this_thread::sleep_for(config_.pollInterval);
     }
